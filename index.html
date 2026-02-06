@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Irha Awan 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ffafbd,#ffc3a0);
+  overflow:hidden;
+}
+.slide{
+  display:none;
+  height:100vh;
+  text-align:center;
+  color:#fff;
+  padding:25px;
+}
+.slide.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+h1,h2,p{max-width:92%;}
+button{
+  margin-top:20px;
+  padding:14px 26px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+.next{background:#fff;color:#ff5f7e;}
+.yes{background:#ff4d6d;color:#fff;}
+.no{
+  background:#444;
+  color:#fff;
+  position:relative;
+}
+.heart,.rose,.confetti{
+  position:absolute;
+  pointer-events:none;
+}
+.heart{font-size:22px;color:rgba(255,255,255,0.8);}
+.rose{font-size:24px;}
+.confetti{
+  width:8px;height:8px;
+  background:white;
+  animation:confetti 3s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+@keyframes confetti{
+  from{transform:translateY(0) rotate(0deg);}
+  to{transform:translateY(100vh) rotate(360deg);}
+}
+.creature{
+  font-size:40px;
+  animation:bounce 1.5s infinite alternate;
+}
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-20px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+  <h1>💖 My Beautiful Irha Awan 💖</h1>
+  <p>
+  Yeh sirf ek Valentine page nahi…  
+  yeh meri feelings ka soft version hai 🤍
+  </p>
+  <div class="creature">🧸</div>
+  <button class="next" onclick="nextSlide()">Next 🌸</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <h2>Why should you choose me? 🌹</h2>
+  <p>
+  Kyunki main tumhari khamoshi ko bhi respect karta hoon.  
+  Tum jab kam bolti ho, tab bhi main samajhne ki koshish karta hoon.  
+  Tumhari simplicity, tumhari honesty — sab kuch special hai mere liye.
+  </p>
+  <div class="creature">🐰</div>
+  <button class="next" onclick="nextSlide()">Next ✨</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <h2>😄 Agar tum mujhe choose nahi karti toh…</h2>
+  <p>
+  – Main thoda dramatic shayar ban jaunga ✍️  
+  – Late night overthinking champion 🏆  
+  – Par tumhari respect kabhi kam nahi hogi 🤍  
+  <br><br>
+  (Warning: extra smiles guaranteed 😄)
+  </p>
+  <div class="creature">😅</div>
+  <button class="next" onclick="nextSlide()">Okay 😌</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <h2>So… Will you be my Valentine? 💘</h2>
+  <button class="yes" onclick="yesClicked()">Yes 💖</button>
+  <button class="no" id="noBtn" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <h1>🤍</h1>
+  <p>
+  Tumhara jawab jo bhi ho,  
+  tum hamesha meri nazar me special rahogi.  
+  <br><br>
+  From — someone who truly cares 🌸
+  </p>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+
+function nextSlide(){
+  slides[current].classList.remove('active');
+  current++;
+  slides[current].classList.add('active');
+}
+
+function moveNo(){
+  const b=document.getElementById("noBtn");
+  b.style.left=Math.random()*200-100+"px";
+  b.style.top=Math.random()*200-100+"px";
+}
+
+function yesClicked(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,80%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+  nextSlide();
+}
+
+// hearts + roses
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animation="float 6s linear";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+setInterval(()=>{
+  const r=document.createElement("div");
+  r.className="rose";
+  r.innerHTML="🌹";
+  r.style.left=Math.random()*100+"vw";
+  r.style.animation="float 7s linear";
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),7000);
+},600);
+</script>
+
+</body>
+</html>
